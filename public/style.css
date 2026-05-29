@@ -1,0 +1,444 @@
+/*
+ * =============================================================
+ * 个人考勤工资管理系统 - 样式表
+ * 简洁清晰的中文界面样式
+ * =============================================================
+ */
+
+/* ---------- 全局重置与基础 ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  background: #f0f2f5;
+  color: #333;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ---------- 顶部导航 ---------- */
+.navbar {
+  background: linear-gradient(135deg, #1a73e8, #1557b0);
+  color: #fff;
+  padding: 16px 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.navbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.navbar h1 {
+  font-size: 20px;
+  font-weight: 600;
+}
+.navbar h1 i {
+  margin-right: 8px;
+}
+.nav-subtitle {
+  font-size: 13px;
+  opacity: .8;
+  background: rgba(255,255,255,.15);
+  padding: 4px 12px;
+  border-radius: 12px;
+}
+
+/* ---------- 卡片 ---------- */
+.card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+  padding: 20px 24px;
+  margin-top: 20px;
+}
+.card:last-of-type {
+  margin-bottom: 20px;
+}
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #eee;
+}
+.card-header h2 {
+  font-size: 17px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+.card-header h2 i {
+  margin-right: 8px;
+  color: #1a73e8;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- 表单 ---------- */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+.form-group-full {
+  grid-column: 1 / -1;
+}
+.form-group label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #555;
+  margin-bottom: 4px;
+}
+.required { color: #e53935; }
+.form-group input,
+.form-group select {
+  padding: 8px 10px;
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color .2s;
+  outline: none;
+  background: #fff;
+}
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #1a73e8;
+  box-shadow: 0 0 0 3px rgba(26,115,232,.12);
+}
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* ---------- 按钮 ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .2s;
+}
+.btn-primary {
+  background: #1a73e8;
+  color: #fff;
+}
+.btn-primary:hover { background: #1557b0; }
+.btn-secondary {
+  background: #f0f2f5;
+  color: #333;
+}
+.btn-secondary:hover { background: #e0e3e7; }
+.btn-danger {
+  background: #e53935;
+  color: #fff;
+}
+.btn-danger:hover { background: #c62828; }
+.btn-outline {
+  background: transparent;
+  color: #1a73e8;
+  border: 1px solid #1a73e8;
+  padding: 5px 12px;
+  font-size: 13px;
+}
+.btn-outline:hover {
+  background: #1a73e8;
+  color: #fff;
+}
+.btn-sm { padding: 5px 12px; font-size: 13px; }
+.btn-icon {
+  padding: 4px 8px;
+  font-size: 13px;
+  border-radius: 4px;
+}
+
+/* ---------- 表格 ---------- */
+.table-wrapper {
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.table th {
+  background: #f8f9fa;
+  text-align: left;
+  padding: 10px 12px;
+  font-weight: 600;
+  color: #555;
+  border-bottom: 2px solid #e0e0e0;
+  white-space: nowrap;
+}
+.table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #f0f0f0;
+  vertical-align: middle;
+}
+.table tbody tr:hover {
+  background: #f5f8ff;
+}
+.shift-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.shift-day {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+.shift-night {
+  background: #f3e5f5;
+  color: #7b1fa2;
+}
+.action-btns {
+  display: flex;
+  gap: 4px;
+}
+.action-btns .btn {
+  padding: 3px 8px;
+  font-size: 12px;
+}
+
+/* ---------- 空状态 ---------- */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #999;
+  display: none;
+}
+.empty-state i {
+  font-size: 40px;
+  margin-bottom: 8px;
+  display: block;
+}
+.empty-state p {
+  font-size: 14px;
+}
+
+/* ---------- 统计卡片 ---------- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.stat-card {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 14px;
+  text-align: center;
+}
+.stat-label {
+  display: block;
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 4px;
+}
+.stat-value {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a73e8;
+}
+
+/* ---------- 工资明细 ---------- */
+.salary-detail-grid {
+  background: #fafbfc;
+  border-radius: 8px;
+  padding: 4px 16px;
+  margin-bottom: 16px;
+}
+.salary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  font-size: 14px;
+  border-bottom: 1px solid #eee;
+}
+.salary-row:last-child { border-bottom: none; }
+.salary-divider {
+  border-top: 2px dashed #d0d5dd;
+  margin-top: 4px;
+  padding-top: 12px;
+}
+.salary-total {
+  background: #e8f5e9;
+  margin: 0 -16px;
+  padding: 12px 16px;
+  border-radius: 0 0 8px 8px;
+  font-weight: 700;
+  font-size: 16px;
+  border-bottom: none;
+}
+.salary-amount { font-weight: 600; }
+.salary-amount.deduct { color: #e53935; }
+.salary-amount.net { color: #2e7d32; font-size: 18px; }
+
+/* ---------- 条形图 ---------- */
+.chart-section {
+  margin-top: 12px;
+}
+.chart-section h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 10px;
+}
+.chart-section h3 i { margin-right: 6px; }
+.bar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bar-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bar-label {
+  width: 80px;
+  font-size: 13px;
+  color: #666;
+  text-align: right;
+  flex-shrink: 0;
+}
+.bar-track {
+  flex: 1;
+  height: 22px;
+  background: #f0f0f0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width .6s ease;
+  width: 0%;
+}
+.bar-blue   { background: #42a5f5; }
+.bar-orange { background: #ffa726; }
+.bar-purple { background: #ab47bc; }
+.bar-red    { background: #ef5350; }
+.bar-value {
+  width: 60px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #555;
+  flex-shrink: 0;
+}
+
+/* ---------- 徽章 ---------- */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  background: #e3f2fd;
+  color: #1565c0;
+  font-weight: 500;
+}
+.badge-green {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+/* ---------- Toast 消息 ---------- */
+.toast {
+  position: fixed;
+  top: 70px;
+  right: 20px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  z-index: 999;
+  box-shadow: 0 4px 12px rgba(0,0,0,.15);
+  transition: opacity .3s, transform .3s;
+  max-width: 360px;
+}
+.toast.hidden {
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+}
+.toast.success { background: #e8f5e9; color: #2e7d32; border-left: 4px solid #2e7d32; }
+.toast.error   { background: #ffebee; color: #c62828; border-left: 4px solid #c62828; }
+
+/* ---------- 模态对话框 ---------- */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,.4);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal-overlay.hidden { display: none; }
+.modal {
+  background: #fff;
+  border-radius: 10px;
+  padding: 24px;
+  max-width: 420px;
+  width: 90%;
+  box-shadow: 0 8px 30px rgba(0,0,0,.2);
+}
+.modal-header h3 {
+  font-size: 16px;
+  color: #e53935;
+  margin-bottom: 12px;
+}
+.modal-body { margin-bottom: 16px; }
+.modal-body p { margin-bottom: 6px; font-size: 14px; }
+.text-muted { color: #999; font-size: 13px; }
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* ---------- 底部 ---------- */
+.footer {
+  text-align: center;
+  padding: 20px 0;
+  color: #999;
+  font-size: 13px;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 640px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .navbar h1 { font-size: 16px; }
+  .card { padding: 16px; }
+  .bar-label { width: 60px; font-size: 12px; }
+  .bar-value { width: 50px; font-size: 12px; }
+}

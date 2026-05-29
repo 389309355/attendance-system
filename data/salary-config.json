@@ -1,0 +1,12 @@
+{
+  "baseSalary": 4800,
+  "dayRate": 20,
+  "nightRate": 31,
+  "overtimeMultiplier": 2,
+  "socialInsurance": 500,
+  "housingFund": 0,
+  "standardDayHours": 11,
+  "standardNightHours": 11.5,
+  "defaultDayBreak": 1,
+  "defaultNightBreak": 0.5
+}

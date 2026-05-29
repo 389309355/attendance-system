@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<!--
+  =============================================================
+  个人考勤工资管理系统 - 前端界面
+  功能：考勤打卡、记录查看、工资报表、薪资配置
+  =============================================================
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人考勤工资管理系统</title>
+  <!-- Font Awesome 图标库 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- 顶部导航栏 -->
+  <header class="navbar">
+    <div class="container">
+      <h1><i class="fas fa-clock"></i> 考勤工资管理系统</h1>
+      <span class="nav-subtitle">偶得喻</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 消息提示区 -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- ============ 考勤录入表单 ============ -->
+    <section class="card" id="attendance-form-section">
+      <div class="card-header">
+        <h2><i class="fas fa-pen"></i> 添加考勤记录</h2>
+      </div>
+      <form id="attendanceForm" class="form-grid">
+        <!-- 班次选择 -->
+        <div class="form-group">
+          <label for="shiftType">班次 <span class="required">*</span></label>
+          <select id="shiftType" name="shiftType" required>
+            <option value="day">白班</option>
+            <option value="night">夜班</option>
+          </select>
+        </div>
+        <!-- 日期 -->
+        <div class="form-group">
+          <label for="date">日期 <span class="required">*</span></label>
+          <input type="date" id="date" name="date" required>
+        </div>
+        <!-- 上班时间 -->
+        <div class="form-group">
+          <label for="clockIn">上班时间 <span class="required">*</span></label>
+          <input type="time" id="clockIn" name="clockIn" required>
+        </div>
+        <!-- 下班时间 -->
+        <div class="form-group">
+          <label for="clockOut">下班时间 <span class="required">*</span></label>
+          <input type="time" id="clockOut" name="clockOut" required>
+        </div>
+        <!-- 休息时长 -->
+        <div class="form-group">
+          <label for="breakDuration">休息时长（小时）</label>
+          <input type="number" id="breakDuration" name="breakDuration" step="0.1" min="0" max="4" value="1.0">
+        </div>
+        <!-- 备注 -->
+        <div class="form-group form-group-full">
+          <label for="note">备注</label>
+          <input type="text" id="note" name="note" placeholder="如：正常上班、加班、调休等" maxlength="100">
+        </div>
+        <!-- 提交按钮 -->
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-save"></i> 提交记录
+          </button>
+          <button type="reset" class="btn btn-secondary">
+            <i class="fas fa-undo"></i> 重置
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ============ 当月考勤列表 ============ -->
+    <section class="card" id="attendance-list-section">
+      <div class="card-header">
+        <h2><i class="fas fa-list"></i> 当月考勤记录</h2>
+        <div class="header-actions">
+          <span class="badge" id="recordCount">0 条</span>
+          <button class="btn btn-sm btn-outline" onclick="loadAttendance()">
+            <i class="fas fa-sync"></i> 刷新
+          </button>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <table class="table" id="attendanceTable">
+          <thead>
+            <tr>
+              <th>日期</th>
+              <th>班次</th>
+              <th>上班</th>
+              <th>下班</th>
+              <th>休息(h)</th>
+              <th>工时(h)</th>
+              <th>备注</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="attendanceBody">
+            <!-- 动态渲染 -->
+          </tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="emptyAttendance">
+        <i class="fas fa-inbox"></i>
+        <p>暂无考勤记录，请添加</p>
+      </div>
+    </section>
+
+    <!-- ============ 当月工资报表 ============ -->
+    <section class="card" id="salary-report-section">
+      <div class="card-header">
+        <h2><i class="fas fa-chart-bar"></i> 当月工资报表</h2>
+        <button class="btn btn-sm btn-outline" onclick="loadSalaryReport()">
+          <i class="fas fa-calculator"></i> 重新计算
+        </button>
+      </div>
+      <!-- 考勤汇总 -->
+      <div class="stats-grid" id="attendanceStats">
+        <div class="stat-card">
+          <span class="stat-label">出勤天数</span>
+          <span class="stat-value" id="statWorkDays">-</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">白班</span>
+          <span class="stat-value" id="statDayCount">-</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">夜班</span>
+          <span class="stat-value" id="statNightCount">-</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">总工时</span>
+          <span class="stat-value" id="statTotalHours">-</span>
+        </div>
+      </div>
+      <!-- 工资明细 -->
+      <div class="salary-detail-grid" id="salaryDetails">
+        <div class="salary-row">
+          <span>底薪</span>
+          <span class="salary-amount" id="salBasePay">-</span>
+        </div>
+        <div class="salary-row">
+          <span>白班加班费</span>
+          <span class="salary-amount" id="salDayOvertime">-</span>
+        </div>
+        <div class="salary-row">
+          <span>夜班正常工时工资</span>
+          <span class="salary-amount" id="salNightNormal">-</span>
+        </div>
+        <div class="salary-row">
+          <span>夜班加班费</span>
+          <span class="salary-amount" id="salNightOvertime">-</span>
+        </div>
+        <div class="salary-row salary-divider">
+          <span>应发工资</span>
+          <span class="salary-amount" id="salGrossPay">-</span>
+        </div>
+        <div class="salary-row">
+          <span>社保</span>
+          <span class="salary-amount deduct" id="salSocial">-</span>
+        </div>
+        <div class="salary-row">
+          <span>公积金</span>
+          <span class="salary-amount deduct" id="salHousing">-</span>
+        </div>
+        <div class="salary-row salary-total">
+          <span>实发工资</span>
+          <span class="salary-amount net" id="salNetPay">-</span>
+        </div>
+      </div>
+      <!-- 工时分布可视化 -->
+      <div class="chart-section">
+        <h3><i class="fas fa-chart-pie"></i> 工时分布</h3>
+        <div class="bar-chart" id="hourChart">
+          <div class="bar-wrapper" id="barDayNormal">
+            <div class="bar-label">白班标准</div>
+            <div class="bar-track"><div class="bar-fill bar-blue"></div></div>
+            <div class="bar-value">0h</div>
+          </div>
+          <div class="bar-wrapper" id="barDayOvertime">
+            <div class="bar-label">白班加班</div>
+            <div class="bar-track"><div class="bar-fill bar-orange"></div></div>
+            <div class="bar-value">0h</div>
+          </div>
+          <div class="bar-wrapper" id="barNightNormal">
+            <div class="bar-label">夜班标准</div>
+            <div class="bar-track"><div class="bar-fill bar-purple"></div></div>
+            <div class="bar-value">0h</div>
+          </div>
+          <div class="bar-wrapper" id="barNightOvertime">
+            <div class="bar-label">夜班加班</div>
+            <div class="bar-track"><div class="bar-fill bar-red"></div></div>
+            <div class="bar-value">0h</div>
+          </div>
+        </div>
+      </div>
+      <div class="empty-state" id="emptySalary">
+        <i class="fas fa-calculator"></i>
+        <p>暂无工资数据</p>
+      </div>
+    </section>
+
+    <!-- ============ 薪资配置 ============ -->
+    <section class="card" id="config-section">
+      <div class="card-header">
+        <h2><i class="fas fa-cog"></i> 薪资配置</h2>
+        <span class="badge badge-green" id="configSaved" style="display:none">
+          <i class="fas fa-check"></i> 已保存
+        </span>
+      </div>
+      <form id="configForm" class="form-grid">
+        <!-- 基础薪资 -->
+        <div class="form-group">
+          <label for="baseSalary">底薪（元）</label>
+          <input type="number" id="baseSalary" name="baseSalary" step="0.01" min="0">
+        </div>
+        <div class="form-group">
+          <label for="dayRate">白班时薪（元）</label>
+          <input type="number" id="dayRate" name="dayRate" step="0.01" min="0">
+        </div>
+        <div class="form-group">
+          <label for="nightRate">夜班时薪（元）</label>
+          <input type="number" id="nightRate" name="nightRate" step="0.01" min="0">
+        </div>
+        <div class="form-group">
+          <label for="overtimeMultiplier">加班倍率</label>
+          <input type="number" id="overtimeMultiplier" name="overtimeMultiplier" step="0.1" min="1" max="3">
+        </div>
+        <div class="form-group">
+          <label for="standardDayHours">白班标准工时（h）</label>
+          <input type="number" id="standardDayHours" name="standardDayHours" step="0.5" min="0">
+        </div>
+        <div class="form-group">
+          <label for="standardNightHours">夜班标准工时（h）</label>
+          <input type="number" id="standardNightHours" name="standardNightHours" step="0.5" min="0">
+        </div>
+        <div class="form-group">
+          <label for="socialInsurance">社保（元）</label>
+          <input type="number" id="socialInsurance" name="socialInsurance" step="0.01" min="0">
+        </div>
+        <div class="form-group">
+          <label for="housingFund">公积金（元）</label>
+          <input type="number" id="housingFund" name="housingFund" step="0.01" min="0">
+        </div>
+        <div class="form-group">
+          <label for="defaultDayBreak">白班默认休息（h）</label>
+          <input type="number" id="defaultDayBreak" name="defaultDayBreak" step="0.1" min="0" max="4">
+        </div>
+        <div class="form-group">
+          <label for="defaultNightBreak">夜班默认休息（h）</label>
+          <input type="number" id="defaultNightBreak" name="defaultNightBreak" step="0.1" min="0" max="4">
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-save"></i> 保存配置
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- 删除确认对话框 -->
+  <div class="modal-overlay hidden" id="deleteModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3><i class="fas fa-exclamation-triangle"></i> 确认删除</h3>
+      </div>
+      <div class="modal-body">
+        <p>确定要删除 <strong id="deleteRecordInfo"></strong> 的考勤记录吗？</p>
+        <p class="text-muted">此操作不可撤销。</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeDeleteModal()">取消</button>
+        <button class="btn btn-danger" id="confirmDeleteBtn">确认删除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部版权 -->
+  <footer class="footer">
+    <div class="container">
+      <p>个人考勤工资管理系统 &copy; 2026</p>
+    </div>
+  </footer>
+
+  <script src="/main.js"></script>
+</body>
+</html>
